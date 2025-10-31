@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Efrah Arif — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa7b2;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --accent-2:#60a5fa;
+      --radius:14px;
+      --max-width:1100px;
+      --shadow: 0 6px 22px rgba(2,6,23,0.6);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial,Helvetica,sans-serif;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(96,165,250,0.06), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(110,231,183,0.03), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{max-width:var(--max-width);margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#07203a}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a.active, nav a:hover{color:var(--accent);background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 14px;border-radius:12px;color:#06202b;font-weight:700;border:none;cursor:pointer}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:20px;box-shadow:var(--shadow);}
+    h1{margin:0;font-size:34px;letter-spacing:-0.4px}
+    .lead{color:var(--muted);margin-top:8px}
+    .hero-actions{margin-top:18px;display:flex;gap:12px}
+
+    /* profile */
+    .profile{background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);padding:22px;border-radius:20px;text-align:center}
+    .avatar{width:120px;height:120px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06202b}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* sections */
+    section{margin-top:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .project img{width:100%;display:block}
+    .proj-body{padding:12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+
+    /* skills */
+    .skill{margin-bottom:12px}
+    .skill .bar{height:10px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+    .skill .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 900ms cubic-bezier(.2,.8,.2,1)}
+
+    /* contact */
+    form{display:grid;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit;min-width:0}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    button[type=submit]{padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#06202b;font-weight:700;cursor:pointer}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      nav{display:none}
+      header{gap:10px}
+      .projects, .grid-3{grid-template-columns:1fr}
+      .container{padding:18px;margin:18px}
+      .avatar{width:96px;height:96px;font-size:32px}
+    }
+
+    /* little micro-interactions */
+    .project:hover{transform:translateY(-6px);transition:transform .25s}
+    .card h3{margin:0}
+
+    /* mobile menu */
+    .menu-btn{display:none}
+    @media (max-width:640px){.menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px;background:var(--glass);border-radius:10px;color:var(--muted);border:none}}
+    .mobile-nav{display:none}
+    .mobile-nav.open{display:block;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">EA</div>
+        <div>
+          <div style="font-weight:800">Efrah Arif</div>
+          <div style="font-size:13px;color:var(--muted)">Frontend Developer • Designer</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <button class="cta" id="downloadBtn">Download CV</button>
+      </div>
+    </header>
+
+    <div id="mobileNav" class="mobile-nav"></div>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-card">
+          <h1>Hi, I'm <span style="color:var(--accent)">Efrah</span> — I build clean, modern web experiences.</h1>
+          <p class="lead">I design and develop responsive websites. I love crafting pixel-perfect UI and bringing ideas to life with HTML, CSS and JavaScript.</p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="cta" style="text-decoration:none">See projects</a>
+            <a href="#contact" style="padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-decoration:none">Let's talk</a>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="card" style="display:flex;gap:12px;align-items:center">
+              <div style="font-weight:700;font-size:20px;color:var(--accent)">1</div>
+              <div style="font-size:13px;color:var(--muted)">Projects completed</div>
+            </div>
+            <div class="card" style="display:flex;gap:12px;align-items:center">
+              <div style="font-weight:700;font-size:20px;color:var(--accent)"></div>
+              <div style="font-size:13px;color:var(--muted)">Beginner Web Developer</div>
+            </div>
+            <div class="card" style="display:flex;gap:12px;align-items:center">
+              <div style="font-weight:700;font-size:20px;color:var(--accent)">50k+</div>
+              <div style="font-size:13px;color:var(--muted)">Lines of code</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <div class="avatar">EA</div>
+          <h3 style="margin:12px 0 6px 0">Efrah Arif</h3>
+          <div class="small">Frontend Developer</div>
+          <p class="small" style="margin-top:12px;line-height:1.4;color:var(--muted)">I make responsive websites using HTML, CSS, JS and PHP. I enjoy UI design, performance tuning and small delightful animations.</p>
+          <div style="margin-top:14px;display:flex;gap:8px;justify-content:center">
+            <a href="#contact" class="cta" style="text-decoration:none">Hire me</a>
+            <a href="#projects" style="padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);text-decoration:none">My work</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin:0 0 12px 0">Selected projects</h2>
+        <div class="projects">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Project 1 screenshot">
+            <div class="proj-body">
+              <h3>Portfolio Website</h3>
+              <p class="small">A fast, responsive portfolio with smooth animations and accessible markup.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+            </div>
+          </article>
+
+
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 style="margin:0 0 12px 0">Skills</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Frontend</h3>
+            <p class="small">HTML · CSS · JavaScript · Responsive Design · Accessibility</p>
+            <div style="margin-top:12px">
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HTML/CSS</span><strong>95%</strong></div><div class="bar"><div class="fill" data-fill="95%"></div></div></div>
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>JavaScript</span><strong>85%</strong></div><div class="bar"><div class="fill" data-fill="85%"></div></div></div>
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>UI / Design</span><strong>80%</strong></div><div class="bar"><div class="fill" data-fill="80%"></div></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Backend</h3>
+            <p class="small">PHP · MySQL · Simple APIs · Form handling</p>
+            <div style="margin-top:12px">
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>PHP</span><strong>70%</strong></div><div class="bar"><div class="fill" data-fill="70%"></div></div></div>
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Databases</span><strong>65%</strong></div><div class="bar"><div class="fill" data-fill="65%"></div></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tools</h3>
+            <p class="small">Git · VSCode · Chrome DevTools · Figma</p>
+            <div style="margin-top:12px">
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Git</span><strong>80%</strong></div><div class="bar"><div class="fill" data-fill="80%"></div></div></div>
+              <div class="skill"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Figma</span><strong>70%</strong></div><div class="bar"><div class="fill" data-fill="70%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="margin:0 0 12px 0">Contact</h2>
+        <div class="card" style="display:grid;grid-template-columns:1fr 340px;gap:18px">
+          <form id="contactForm" novalidate>
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Your email" type="email" required />
+            <input id="subject" placeholder="Subject" />
+            <textarea id="message" placeholder="Message" rows="6" required></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit">Send message</button>
+              <div id="formMsg" style="color:var(--muted)"></div>
+            </div>
+          </form>
+
+          <aside style="padding:8px">
+            <h3 style="margin-top:0">Let's build something</h3>
+            <p class="small">Email: <strong>webdeveloperefraharif@gmail.com</strong></p>
+            <p class="small">Location: Nawabshah, Pakistan</p>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <a class="tag" href="#">LinkedIn</a>
+              <a class="tag" href="#">GitHub</a>
+           
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Efrah Arif — Built with ❤️ • HTML · CSS · JS</div>
+    </footer>
+  </div>
+
+  <script>
+    // small helpers and interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const navLinks = Array.from(document.querySelectorAll('header nav a'));
+    menuBtn.addEventListener('click', ()=>{
+      mobileNav.classList.toggle('open');
+      if(mobileNav.classList.contains('open')){
+        mobileNav.innerHTML = '<nav style="display:flex;flex-direction:column;gap:8px"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>';
+      } else mobileNav.innerHTML = '';
+    });
+
+    // scroll & active link
+    const sections = document.querySelectorAll('main section');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = entry.target.id;
+        const link = document.querySelector('header nav a[href="#'+id+'"]');
+        if(entry.isIntersecting){
+          document.querySelectorAll('header nav a').forEach(a=>a.classList.remove('active'));
+          if(link) link.classList.add('active');
+        }
+      });
+    },{threshold:0.45});
+    sections.forEach(s=>observer.observe(s));
+
+    // animate skill bars when visible
+    const fills = document.querySelectorAll('.fill');
+    const fillObserver = new IntersectionObserver((entries,obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const val = el.getAttribute('data-fill') || '70%';
+          el.style.width = val;
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:0.3});
+    fills.forEach(f=>fillObserver.observe(f));
+
+    // contact form validation (front-end only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+      const msg = document.getElementById('formMsg');
+      msg.textContent = '';
+
+      if(!name.value.trim() || !email.value.trim() || !message.value.trim()){
+        msg.textContent = 'Please fill all required fields.';
+        return;
+      }
+      if(!/^\S+@\S+\.\S+$/.test(email.value)){
+        msg.textContent = 'Please enter a valid email.';
+        return;
+      }
+
+      // pretend sending
+      msg.textContent = 'Sending...';
+      setTimeout(()=>{
+        msg.textContent = 'Thanks — message sent (demo).';
+        form.reset();
+      },1000);
+    });
+
+    // download CV button (demo: creates a simple text file)
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const cv = `Efrah Arif\nFrontend Developer\n\nSkills:\n- HTML/CSS\n- JavaScript\n- PHP\n- Figma\n\nEmail: youremail@example.com`;
+      const blob = new Blob([cv],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Efrah-Arif-CV.txt';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
